@@ -87,7 +87,7 @@ Todo dia com contribuição passa dos 3,0 pedidos para elementos gráficos.
 - Entre cards: 18 px. Entre barras: 38 px na vertical e 28 px na horizontal.
 - Cantos: 4 px nos cards, como papel cortado; 8 a 12 px nas peças de interface do Devir; pílula só no botão "Fechar".
 - Home: 3 colunas, com o Devir ocupando 2. Até 860 px, 2 colunas. Até 560 px, 1 coluna.
-- Pôster: faixa de papel com 33% da largura. Até 720 px, 27%, com o texto embaixo.
+- Pôster: faixa de papel com 33% da largura, à esquerda. Até 720 px, o papel fica em cima e a divisão é horizontal, no meio das letras; desenho e texto ficam embaixo, na cor do app.
 - Alvo de toque mínimo: 44 px.
 
 ## Movimento
