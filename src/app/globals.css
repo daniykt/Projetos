@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* Tokens do DESIGN.md. Só tema escuro. */
+@theme {
+  --color-fundo: #0b0b0b;
+  --color-texto: #eeeae1;
+  --color-apoio: #a09c92;
+  --color-papel: #ece3d3;
+  --color-tinta: #1b1a17;
+  --color-linha: #262522;
+  --color-bloco: #1b1a18;
+
+  --font-sans: var(--fonte-hanken), system-ui, sans-serif;
+  /* Só para nome de app. */
+  --font-nome: var(--fonte-league), Impact, sans-serif;
+
+  --spacing-margem: clamp(18px, 4vw, 40px);
+  --container-home: 1080px;
+  --container-detalhes: 1240px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-color: #3d3b36 var(--color-fundo);
+  }
+
+  body {
+    background: var(--color-fundo);
+    color: var(--color-texto);
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: #eeeae150;
+    text-underline-offset: 5px;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-texto);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

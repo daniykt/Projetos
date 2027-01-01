@@ -1,2 +1,14 @@
 # Documentos internos de produto
 /PRODUCT.md
+
+# Dependências e build
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
