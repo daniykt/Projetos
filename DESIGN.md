@@ -12,7 +12,7 @@ A calma vem do fundo e do espaço; a força fica guardada dentro dos projetos.
 | Uso | Fonte | Tamanho | Linha |
 |---|---|---|---|
 | Nome do app no pôster | League Gothic, maiúsculas | Calculado: ocupa a largura, com teto de 50% da altura (42% até 720 px de largura; 44% em tela baixa) | 0,86 |
-| Nome do app no fim do pôster ("Próximo") | League Gothic, maiúsculas | 64 a 150 px | 1 |
+| Nome do app no fim do pôster ("Próximo") | League Gothic, maiúsculas | 64 a 150 px. Na página do Devir, 64 a 96 px | 1 |
 | Nome do app no card | League Gothic, maiúsculas | 64 px. No card compacto do celular, 48 px (44 px até 345 px de largura) | 1 |
 | Nome do app na barra | League Gothic, maiúsculas | 32 px (Devir: 44 px) | 1 |
 | Frase do topo | Hanken Grotesk 600 | 30 a 52 px | 1,2 |
@@ -91,6 +91,8 @@ Todo dia com contribuição passa dos 3,0 pedidos para elementos gráficos.
 - Barras acima de 860 px: cinco linhas alinhadas, com nome e estágio à esquerda (172 px) e uma escala só, no topo, com linhas finas que descem por todas.
 - Altura das barras: 56 px, com 88 px para o Devir. De 641 a 860 px, 66 px e 88 px. Até 640 px, 56 px e 66 px.
 - Card do Devir acima de 860 px: print na metade direita, a 36 px do topo e a pelo menos 28 px da seta.
+- Lista do Devir: os textos dos quatro itens ficam sempre visíveis, e só a imagem troca. A altura da seção não muda. No celular, a ordem é título, imagem e lista.
+- Página do Devir: termina com o contato e, abaixo, "Voltar para a home" à esquerda e "Próximo" à direita.
 - Cantos: 4 px nos cards, como papel cortado; 8 a 12 px nas peças de interface do Devir; pílula só no botão "Fechar".
 - Home: 3 colunas, com o Devir ocupando 2. Até 860 px, 2 colunas. Até 560 px, 1 coluna.
 - Card compacto, até 560 px, só para os apps no papel: nome à esquerda, desenho à direita (86 a 150 px de largura), texto e situação embaixo. O Devir continua grande, com o print aproximado em três dias da semana.
@@ -110,12 +112,15 @@ Todo dia com contribuição passa dos 3,0 pedidos para elementos gráficos.
 | Ir ao próximo app | Troca rápida e pontos que sobem | 220 ms e 1,25 s |
 | Barras | Enchem até o estágio ao entrar na tela | 1,3 s |
 | Lista do Devir | Troca sozinha a cada 5,5 s, com botão de pausar | 600 ms |
+| Teaser do Devir | Toca uma vez, sem som, quando metade dele aparece; para ao sair da tela | 24 s |
 | Partículas | Finas, só perto do mouse, somem com ele parado | |
 
 - Curva de abertura: `cubic-bezier(.75,0,.15,1)`. De entrada: `cubic-bezier(.2,.9,.2,1)`.
 - A lista do Devir para com o mouse em cima, com foco de teclado ou no botão.
+- O botão embaixo do teaser pausa, continua e, no fim, oferece "Ver de novo". Quem pausou não vê o vídeo voltar sozinho.
+- O teaser só carrega quando aparece, com uma versão menor no celular.
 - Partículas nunca bloqueiam clique nem cobrem texto com força.
-- **Com `prefers-reduced-motion`:** sem partículas, sem troca automática, sem animação ao abrir. Tudo aparece pronto.
+- **Com `prefers-reduced-motion`:** sem partículas, sem troca automática, sem animação ao abrir. Tudo aparece pronto. O teaser fica parado na semana em colunas, com o botão "Ver o vídeo".
 - No celular não há rastro. Os pontos só saltam no toque.
 
 ## Teclado e leitor de tela
@@ -125,6 +130,7 @@ Todo dia com contribuição passa dos 3,0 pedidos para elementos gráficos.
 - Na lista do Devir, setas para cima e para baixo trocam o item; Home e End vão ao primeiro e ao último.
 - No gráfico do GitHub, setas para os lados andam uma semana, para cima e para baixo andam um dia, e Home e End vão ao começo e ao fim. A data e o número aparecem embaixo e são lidos pelo leitor de tela.
 - A home tem uma região principal, e cada seção tem título de nível 2, inclusive a frase final.
+- O teaser tem uma descrição em texto do que acontece nele.
 - Desenhos, barras e partículas ficam fora do leitor de tela. A informação está no texto ao lado.
 
 ## Não fazer
