@@ -19,9 +19,11 @@ A calma vem do fundo e do espaço; a força fica guardada dentro dos projetos.
 | Frase final | Hanken Grotesk 600 | 26 a 40 px | 1,2 |
 | Título de seção nos detalhes | Hanken Grotesk 600 | 26 a 38 px | 1,2 |
 | Texto de destaque | Hanken Grotesk 400 | 18 a 22 px | 1,4 |
+| Texto do card | Hanken Grotesk 400 | 18 px (17 px até 560 px) | 1,42 |
 | Texto | Hanken Grotesk 400 | 17 px | 1,55 |
 | Situação e apoio | Hanken Grotesk 400 | 15 px | 1,55 |
-| Meses do gráfico e escala no celular | Hanken Grotesk 400 | 13 px, o mínimo do site | 1 |
+| Estágio na barra, acima de 860 px | Hanken Grotesk 400 | 15 px | 1,3 |
+| Meses do gráfico e escala no celular | Hanken Grotesk 400 | 13 px, o mínimo do site | 1 nos meses; 1,55 na escala |
 
 - League Gothic só em nome de app. Nunca em frase, botão ou título de seção.
 - Títulos de seção da home ("Projetos", "No GitHub") são discretos: 17 px, peso 400, cor de apoio.
@@ -36,6 +38,7 @@ A calma vem do fundo e do espaço; a força fica guardada dentro dos projetos.
 | Papel | `#ece3d3` | Card do Devir, faixa do pôster, partículas | |
 | Tinta | `#1b1a17` | Texto sobre papel | 13,7 sobre papel |
 | Linha | `#262522` | Divisórias, só decorativas | |
+| Marca | `#48453e` | Marcas da escala até 860 px, só decorativa | |
 | Bloco | `#1b1a18` | Item aberto na lista do Devir | |
 
 Só tema escuro.
@@ -85,7 +88,7 @@ Todo dia com contribuição passa dos 3,0 pedidos para elementos gráficos.
 
 - Largura: 1080 px na home, 1240 px nos detalhes do Devir.
 - Margem lateral: 18 a 40 px.
-- Entre seções, até 860 px: 72 a 120 px, com uma linha antes da frase final.
+- Entre seções, até 860 px: 72 a 120 px, com uma linha antes da frase final. A linha tem de 40 a 80 px de respiro antes e depois.
 - Entre seções, acima de 860 px, o espaço mostra o que anda junto: 56 a 80 px entre projetos e barras, 96 a 150 px antes do GitHub e 120 a 190 px antes da frase final, sem linha.
 - Entre cards: 18 px, ou 14 px no celular. Entre barras: 14 px acima de 860 px; 38 px na vertical e 28 px na horizontal de 641 a 860 px; 24 px no celular.
 - Barras acima de 860 px: cinco linhas alinhadas, com nome e estágio à esquerda (172 px) e uma escala só, no topo, com linhas finas que descem por todas.
