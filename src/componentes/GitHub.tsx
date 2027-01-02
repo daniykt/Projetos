@@ -1,4 +1,5 @@
 import { GITHUB, type Nivel, semanas } from '@/dados/github';
+import { GraficoGitHub } from './GraficoGitHub';
 import { Secao } from './Secao';
 
 const VERDE: Record<Nivel, string> = {
@@ -14,32 +15,31 @@ export function GitHub() {
   return (
     <Secao titulo="No GitHub" className="mt-[clamp(72px,12vh,120px)] min-[861px]:mt-[clamp(96px,15vh,150px)]">
       {/*
-        direction: rtl faz a rolagem começar no fim do ano (dezembro) sem JavaScript.
+        A rolagem (em GraficoGitHub) usa direction: rtl para começar no fim do ano (dezembro) sem esperar o JavaScript.
         A grade volta para ltr por dentro, então meses e dias seguem na ordem normal.
         Atenção: com rtl, scrollLeft vale 0 no fim (direita) e fica negativo ao rolar para janeiro.
         A grade tem min-width: max-content para caber inteira na própria caixa: com rtl,
         o que transborda para a direita não pode ser alcançado pela rolagem.
       */}
-      <div
-        role="region"
-        tabIndex={0}
-        aria-label={`Gráfico de contribuições no GitHub em ${GITHUB.ano}, com ${total} no total. O ritmo cresce bastante em novembro e dezembro.`}
-        className="-m-[6px] overflow-x-auto p-[6px_6px_8px] [direction:rtl] [scrollbar-width:thin]"
+      <GraficoGitHub
+        rotulo={`Gráfico de contribuições no GitHub em ${GITHUB.ano}, com ${total} no total. O ritmo cresce bastante em novembro e dezembro.`}
+        legenda={
+          <span>
+            <b className="font-semibold text-texto">{total}</b> contribuições em {GITHUB.ano}
+          </span>
+        }
       >
         <div
           aria-hidden="true"
+          // Sobre a grade, que já reage ao mouse, as partículas ficam só nas faíscas.
+          data-rastro="sem-malha"
           className="grid min-w-max auto-cols-[minmax(13px,1fr)] grid-flow-col grid-rows-[20px_repeat(7,1fr)] gap-1 [direction:ltr]"
         >
           {semanas().map((s) => (
             <Semana key={s.dias[0].i} mes={s.mes} dias={s.dias} />
           ))}
         </div>
-      </div>
-      <p className="mt-4 flex min-h-[27px] justify-between gap-4 text-apoio max-[641px]:min-h-[54px] max-[641px]:flex-col max-[641px]:gap-0">
-        <span>
-          <b className="font-semibold text-texto">{total}</b> contribuições em {GITHUB.ano}
-        </span>
-      </p>
+      </GraficoGitHub>
     </Secao>
   );
 }
@@ -52,7 +52,12 @@ function Semana({ mes, dias }: ReturnType<typeof semanas>[number]) {
       {dias.map((d) => (
         <span
           key={d.i}
-          className={`aspect-square rounded-full ${d.nivel === null ? '' : VERDE[d.nivel]}`}
+          data-i={d.i}
+          data-fora={d.nivel === null ? '' : undefined}
+          // data-atual: o dia escolhido pelo teclado.
+          className={`aspect-square rounded-full data-atual:outline-2 data-atual:outline-offset-1 data-atual:outline-texto data-atual:outline-solid ${
+            d.nivel === null ? '' : VERDE[d.nivel]
+          }`}
         />
       ))}
     </>

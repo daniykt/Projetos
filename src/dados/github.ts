@@ -39,6 +39,36 @@ export type Semana = {
   dias: Dia[];
 };
 
+const MESES_POR_EXTENSO = [
+  'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+] as const;
+
+/** Data do dia `i`, em UTC: servidor e navegador chegam ao mesmo texto em qualquer fuso. */
+function data(dados: Contribuicoes, i: number): Date {
+  const [ano, mes, dia] = dados.inicio.split('-').map(Number);
+  return new Date(Date.UTC(ano, mes - 1, dia + i));
+}
+
+/** "5 de março: 12 contribuições", "1 de janeiro: nenhuma contribuição". */
+export function textoDia(i: number, dados: Contribuicoes = GITHUB): string {
+  const d = data(dados, i);
+  const n = dados.dias[i];
+  return `${d.getUTCDate()} de ${MESES_POR_EXTENSO[d.getUTCMonth()]}: ${n || 'nenhuma'} ${n > 1 ? 'contribuições' : 'contribuição'}`;
+}
+
+/** Primeiro e último dia do ano mostrado, como índices em `dias`. */
+export function limites(dados: Contribuicoes = GITHUB): { ini: number; fim: number } {
+  let ini = -1;
+  let fim = -1;
+  for (let i = 0; i < dados.dias.length; i++) {
+    if (data(dados, i).getUTCFullYear() !== dados.ano) continue;
+    if (ini < 0) ini = i;
+    fim = i;
+  }
+  return { ini, fim };
+}
+
 function nivel(digito: string): Nivel {
   const n = Number(digito);
   if (n === 0 || n === 1 || n === 2 || n === 3 || n === 4) return n;
@@ -50,19 +80,16 @@ export function semanas(dados: Contribuicoes = GITHUB): Semana[] {
   if (dados.niveis.length !== dados.dias.length) {
     throw new Error('O gráfico do GitHub tem dias e níveis em número diferente.');
   }
-  const [ano, mes, dia] = dados.inicio.split('-').map(Number);
-  // UTC: a grade não muda com o fuso de quem gera o site.
-  const data = (i: number) => new Date(Date.UTC(ano, mes - 1, dia + i));
   const lista: Semana[] = [];
   let mesAtual = -1;
 
   for (let i = 0; i < dados.dias.length; i += 7) {
-    const sabado = data(i + 6);
+    const sabado = data(dados, i + 6);
     const novo = sabado.getUTCMonth() !== mesAtual && sabado.getUTCFullYear() === dados.ano;
     mesAtual = sabado.getUTCMonth();
     const dias: Dia[] = [];
     for (let j = i; j < Math.min(i + 7, dados.dias.length); j++) {
-      dias.push({ i: j, nivel: data(j).getUTCFullYear() === dados.ano ? nivel(dados.niveis[j]) : null });
+      dias.push({ i: j, nivel: data(dados, j).getUTCFullYear() === dados.ano ? nivel(dados.niveis[j]) : null });
     }
     lista.push({ mes: novo ? MESES[mesAtual] : null, dias });
   }

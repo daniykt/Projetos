@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react';
 import { APPS, ESTAGIOS } from '@/dados/apps';
+import { DesenhoBarra } from './DesenhoBarra';
 import { Secao } from './Secao';
 
 /**
- * Nome, estágio e escala de cada app. As barras ainda não são desenhadas:
- * a altura delas fica reservada para o desenho entrar sem mexer na página.
+ * Nome, estágio, barra e escala de cada app. A altura da barra vem daqui,
+ * para o desenho entrar sem mexer na página.
  * Acima de 860 px: cinco linhas alinhadas, nome e estágio numa coluna de 172 px
  * e uma escala só, no topo, com linhas finas que descem por todas.
  */
@@ -18,6 +19,7 @@ export function Andamento() {
             <li
               key={app.id}
               style={{ '--c': app.cores.cor } as CSSProperties}
+              data-rastro-cor={app.cores.cor}
               className={`min-[861px]:grid min-[861px]:grid-cols-[var(--n)_minmax(0,1fr)] min-[861px]:items-center ${
                 devir ? 'col-span-full' : ''
               }`}
@@ -32,9 +34,10 @@ export function Andamento() {
                   {app.estagio}
                 </span>
               </div>
-              {/* Lugar da barra. */}
-              <div
-                aria-hidden="true"
+              <DesenhoBarra
+                id={app.id}
+                cores={app.cores}
+                passo={ESTAGIOS.indexOf(app.estagio) + 1}
                 className={
                   devir
                     ? 'h-[66px] min-[641px]:h-[88px] min-[861px]:row-start-2'

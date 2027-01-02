@@ -1,10 +1,12 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { type App, situacao } from '@/dados/apps';
+import { TINTA } from '@/desenhos/cores';
+import { DesenhoCard } from './DesenhoCard';
 
 /**
  * Card de um app. Ainda não abre nem tem seta: isso vem com o pôster.
- * Nos apps no papel, o espaço do desenho em pontos fica livre: entre o nome e o texto
+ * Nos apps no papel, o desenho em pontos fica entre o nome e o texto
  * no computador e, no celular (até 560 px), à direita do nome.
  */
 export function Card({ app }: { app: App }) {
@@ -18,12 +20,16 @@ export function Card({ app }: { app: App }) {
   return (
     <li
       style={cores}
+      // Partículas: no papel do Devir, na cor da tinta; nos outros, na cor do app. Só faíscas, porque o card já reage.
+      data-rastro="sem-malha"
+      data-rastro-cor={devir ? TINTA : app.cores.cor}
       className={`relative isolate flex flex-col overflow-hidden rounded-[4px] p-[18px_20px] min-[561px]:min-h-[470px] min-[561px]:p-[22px_24px_24px] ${
         devir
           ? 'min-h-[530px] bg-papel text-tinta min-[561px]:col-span-2'
           : 'bg-[linear-gradient(var(--a),var(--b))] text-white'
       }`}
     >
+      {!devir && <DesenhoCard id={app.id} cores={{ cor: app.cores.cor, destaque: app.cores.destaque }} />}
       {devir && (
         <Image
           src="/devir/devir-semana.webp"
