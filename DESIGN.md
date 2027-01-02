@@ -113,17 +113,19 @@ Todo dia com contribuição passa dos 3,0 pedidos para elementos gráficos.
 | Fechar | O caminho inverso, até o card | 640 ms |
 | Nome no pôster | As letras sobem, uma a uma | 650 ms, 45 ms entre letras |
 | Ir ao próximo app | Troca rápida e pontos que sobem | 220 ms e 1,25 s |
-| Barras | Enchem até o estágio ao entrar na tela | 1,3 s |
+| Desenhos dos cards | Os pontos respiram; perto do mouse crescem e se afastam | No toque, saltam por 0,5 s |
+| Barras | Enchem até o estágio ao entrar na tela e de novo quando o mouse entra na linha | 1,3 s |
+| Dias do gráfico do GitHub | Crescem perto do mouse; no toque, só o dia tocado | 0,25 s |
 | Lista do Devir | Troca sozinha a cada 5,5 s, com botão de pausar | 600 ms |
 | Teaser do Devir | Toca uma vez, sem som, quando metade dele aparece; para ao sair da tela | 24 s |
-| Partículas | Finas, só perto do mouse, somem com ele parado | |
+| Partículas | Finas, só perto do mouse, somem com ele parado | Somem após 1,4 s parado |
 
 - Curva de abertura: `cubic-bezier(.75,0,.15,1)`. De entrada: `cubic-bezier(.2,.9,.2,1)`.
 - A lista do Devir para com o mouse em cima, com foco de teclado ou no botão.
 - O botão embaixo do teaser pausa, continua e, no fim, oferece "Ver de novo". Quem pausou não vê o vídeo voltar sozinho.
 - O teaser só carrega quando aparece, com uma versão menor no celular.
 - Partículas nunca bloqueiam clique nem cobrem texto com força.
-- **Com `prefers-reduced-motion`:** sem partículas, sem troca automática, sem animação ao abrir. Tudo aparece pronto. O teaser fica parado na semana em colunas, com o botão "Ver o vídeo".
+- **Com `prefers-reduced-motion`:** sem partículas, sem troca automática, sem animação ao abrir, sem encher as barras e sem crescer os dias do gráfico. Tudo aparece pronto: desenhos parados e barras acesas até o estágio. A data e o teclado do gráfico continuam. Vale também se a opção mudar com a página aberta. O teaser fica parado na semana em colunas, com o botão "Ver o vídeo".
 - No celular não há rastro. Os pontos só saltam no toque.
 
 ## Teclado e leitor de tela
